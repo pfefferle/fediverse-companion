@@ -79,7 +79,6 @@
     "contextMenus",
     "webRequest",
     "webNavigation",
-    "activeTab",
     "clipboardWrite"
   ],
   "host_permissions": [
