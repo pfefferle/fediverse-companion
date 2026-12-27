@@ -28,7 +28,7 @@ async function registerDynamically (as, redirectUri, fetch) {
   }
   const text = await res.text().catch(() => '')
   if (!res.ok) {
-    throw new FedifoxError(`${hostOf(as.registration_endpoint)} refused to register fedifox (${res.status})`, { step: 'client-identity', status: res.status, detail: text })
+    throw new FedifoxError(`${hostOf(as.registration_endpoint)} refused to register Fediverse Companion (${res.status})`, { step: 'client-identity', status: res.status, detail: text })
   }
   let doc
   try { doc = JSON.parse(text) } catch (cause) {

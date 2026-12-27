@@ -1,10 +1,12 @@
-# FediFox
+# Fediverse Companion
 
-Firefox add-on (Manifest V3) that lets you like, share, follow, reply to and mention the
-ActivityPub object or actor behind the page you are looking at — from your
+Browser add-on (Manifest V3) for Firefox and Chrome that lets you like, share,
+follow, reply to and mention the ActivityPub object or actor behind the page you are looking at — from your
 own fediverse account, using only the standard
 [ActivityPub client-to-server API](https://www.w3.org/TR/activitypub/#client-to-server-interactions)
 and OAuth 2.0. No Mastodon API.
+
+For Firefox it is called **FediFox**.
 
 It is a reference implementation for the
 [ActivityPub API](https://github.com/swicg/activitypub-api) OAuth profile and
@@ -20,7 +22,7 @@ for [web actions](https://indieweb.org/webactions): a click inside an
 [docs/test-links.md](docs/test-links.md) for every supported form.
 
 A server without the ActivityPub API can still be connected when it publishes
-[Activity Intents](https://w3id.org/fep/3b86) (FEP-3b86) in WebFinger: FediFox
+[Activity Intents](https://w3id.org/fep/3b86) (FEP-3b86) in WebFinger: the add-on
 then lists links that open the action on that server. An account that has
 both gets the buttons and the links.
 
@@ -43,8 +45,23 @@ implements all of the above and is the primary test bench.
     npm run vendor   # copies oauth4webapi into src/vendor
     npm test
     npm start        # web-ext run
+    npm run build    # dist/firefox and dist/fedifox-<version>.zip
+
+The source uses the name Fediverse Companion. `scripts/firefox.js` changes it
+to FediFox for the Firefox build, `npm start` runs the source as it is.
 
 See `docs/architecture.md` and `docs/testing.md`.
+
+### Chrome
+
+    npm run build:chrome   # dist/chrome and dist/fediverse-companion-chrome-<version>.zip
+    npm run start:chrome   # web-ext run --target chromium
+
+The Chrome add-on is the same `src/` with a manifest that
+`scripts/chrome.js` derives from `manifest.json`, and it needs Chrome 157 or
+newer. Load `dist/chrome` with "Load unpacked" on `chrome://extensions`. It is
+not in the Chrome Web Store; every release has the zip attached. See "Chrome"
+in `docs/architecture.md` for what is different there.
 
 ## Publishing
 
@@ -60,7 +77,7 @@ which isn't known outside of a running instance. To publish for real:
 3. Publish `client.json` via GitHub Pages.
 4. Set `CIMD_URL` in `src/constants.js` to its published URL.
 
-Until `CIMD_URL` is set, fedifox falls back to RFC 7591 dynamic client
+Until `CIMD_URL` is set, the add-on falls back to RFC 7591 dynamic client
 registration, then to a manually entered client ID.
 
 ## Logo

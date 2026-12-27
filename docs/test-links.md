@@ -1,6 +1,6 @@
 # Test links
 
-Every link form FediFox reacts to, with real targets. While an account is
+Every link form Fediverse Companion reacts to, with real targets. While an account is
 logged in, clicking one opens the toolbar popup over the page with the card of
 the link's target; a link that names an action offers only that button, and
 one click on it runs the action.
