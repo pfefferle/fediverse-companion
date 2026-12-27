@@ -111,7 +111,7 @@ footer span { margin-right: auto; }
       <h1>React to web pages from your own fediverse account</h1>
       <p class="lead">Fediverse Companion is a small browser add-on. It shows you when a page is also on the fediverse, and lets you like, share, follow and reply right there.</p>
       <div class="actions">
-        <a class="button" id="get" href="https://addons.mozilla.org/firefox/addon/fedifox/">Get it for Firefox</a>
+        <a class="button" id="get" href="https://addons.mozilla.org/firefox/addon/fedifox/">Get FediFox</a>
         <a id="other" href="#install">Chrome is coming soon</a>
       </div>
     </div>
@@ -228,8 +228,8 @@ const agent = navigator.userAgent
 if (!/Android|Mobile/.test(agent)) {
   if (/ Firefox\//.test(agent)) {
     const install = 'https://addons.mozilla.org/firefox/downloads/latest/fedifox/latest.xpi'
-    set('get', 'Add to Firefox', install)
-    set('get-fedifox', 'Add to Firefox', install)
+    set('get', 'Install FediFox', install)
+    set('get-fedifox', 'Install FediFox', install)
     set('other', 'More on addons.mozilla.org', store)
   } else if (/ Chrome\//.test(agent) && !/ (Edg|OPR)\//.test(agent)) {
     set('get', 'Coming soon to Chrome', '#install')
