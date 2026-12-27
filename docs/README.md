@@ -8,5 +8,6 @@ account. For Firefox it is called FediFox.
 - [Architecture](architecture.md): how the add-on is built.
 - [Manual test checklist](testing.md): what to click through before a release.
 - [Wire examples](examples/): the exact requests Fediverse Companion sends to the outbox.
+- [Privacy policy](privacy.md): what the add-on saves and what it sends.
 
 The code is on [GitHub](https://github.com/pfefferle/fediverse-companion).
