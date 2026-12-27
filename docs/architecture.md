@@ -363,7 +363,7 @@ browser it runs in, it asks for the API it is about to use.
 | | Firefox | Chrome |
 |---|---|---|
 | Background | event page (`background.scripts`) | service worker, the same `src/background.js` |
-| Icons | the SVG files | PNG files in 16, 32, 48 and 128 px, rendered from the SVG files by the build |
+| Icons | the SVG files | PNG files in 16, 32, 48 and 128 px, rendered from the SVG files by the build; the 128 px icon is `icons/tile.svg`, for the store and `chrome://extensions` |
 | Icon in the address bar | `page_action` | none, only the toolbar symbol changes |
 | HTML of a link's page | `DOMParser` in the background | `src/offscreen.js`, an offscreen document (`offscreen` permission), asked with `offscreen:links` |
 | Context menu | asked when the menu opens (`contextMenus.onShown`) | follows the tab in front: updated when its icon changes and when a tab or window comes to the front |

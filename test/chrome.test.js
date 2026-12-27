@@ -50,7 +50,7 @@ test('the Chrome manifest runs the same background script as a service worker', 
 
 test('every icon of the Chrome manifest is a PNG the build renders', () => {
   const rendered = (name) => ICON_SIZES.map((size) => `icons/${name}-${size}.png`)
-  assert.deepEqual(Object.values(chrome.icons), rendered('symbol-color'))
+  assert.deepEqual(Object.values(chrome.icons), [...rendered('symbol-color').slice(0, -1), 'icons/tile-128.png'])
   assert.deepEqual(Object.values(chrome.action.default_icon), rendered('symbol'))
   assert.deepEqual(Object.keys(chrome.icons).map(Number), ICON_SIZES)
   // The names come from the SVG the Firefox manifest uses for the same icon.

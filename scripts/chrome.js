@@ -22,7 +22,9 @@ export function chromeManifest (manifest) {
     // The browser namespace is there since 148; since 157 the service worker
     // can also write to the clipboard.
     minimum_chrome_version: '157',
-    icons: pngs(Object.values(manifest.icons)[0]),
+    // The big one is what the store and chrome://extensions show; the others
+    // are also the toolbar symbol of a page that has an object.
+    icons: { ...pngs(Object.values(manifest.icons)[0]), 128: 'icons/tile-128.png' },
     action: { ...manifest.action, default_icon: pngs(manifest.action.default_icon) },
     background: { service_worker: manifest.background.scripts[0], type: manifest.background.type },
     // To parse HTML outside the service worker (src/offscreen.js).
@@ -42,8 +44,8 @@ async function build () {
     // The popup shows the SVG itself.
     const svg = icons[ICON_SIZES[0]].replace(/-\d+\.png$/, '.svg')
     await cp(join(root, svg), join(out, svg))
-    const source = await readFile(join(root, svg))
     for (const [size, png] of Object.entries(icons)) {
+      const source = await readFile(join(root, png.replace(/-\d+\.png$/, '.svg')))
       await writeFile(join(out, png), new Resvg(source, { fitTo: { mode: 'width', value: Number(size) } }).render().asPng())
     }
   }
