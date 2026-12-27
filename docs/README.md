@@ -9,4 +9,4 @@ account. For Firefox it is called FediFox.
 - [Manual test checklist](testing.md): what to click through before a release.
 - [Wire examples](examples/): the exact requests Fediverse Companion sends to the outbox.
 
-The code is on [GitHub](https://github.com/pfefferle/fedifox).
+The code is on [GitHub](https://github.com/pfefferle/fediverse-companion).
