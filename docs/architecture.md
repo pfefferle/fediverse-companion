@@ -1,4 +1,4 @@
-# fedifox — Architecture
+# Fediverse Companion — Architecture
 
 ## Architecture
 
@@ -212,7 +212,7 @@ own object.
   `web+action:do?with=…`. Only for the verbs below: the element wraps the
   page's own way to do the same, which keeps every other verb (`bookmark`,
   `post`, `tip`, …). `web+action` is not a registered protocol; indie-config
-  uses that scheme to load a configuration, which FediFox does not do.
+  uses that scheme to load a configuration, which Fediverse Companion does not do.
 - **Before Firefox 149** `action.openPopup()` needs a user gesture; when it is
   refused the tab is sent to the popup as a page instead.
 
@@ -354,8 +354,9 @@ Numbers refer to issues in the SWF repo.
 
 ## Chrome
 
-There is one source tree. `scripts/chrome.js` builds the Chrome add-on into
-`dist/chrome`: a copy of `src/`, the icons as PNG files, and a manifest
+There is one source tree, named Fediverse Companion. `scripts/firefox.js`
+copies it into `dist/firefox` and changes the name to FediFox.
+`scripts/chrome.js` builds the Chrome add-on into `dist/chrome`: a copy of `src/`, the icons as PNG files, and a manifest
 derived from `manifest.json` (`chromeManifest()`). The code does not ask which
 browser it runs in, it asks for the API it is about to use.
 
@@ -386,6 +387,7 @@ in the context menu).
 |---|---|
 | `manifest.json` | MV3 manifest, permissions, add-on id |
 | `package.json`, `eslint.config.js`, `scripts/vendor.js` | tooling |
+| `scripts/firefox.js` | the build of `dist/firefox`, with the name FediFox |
 | `scripts/chrome.js` | `chromeManifest()` and the build of `dist/chrome` |
 | `src/constants.js` | media types, AS2 IRIs, OAuth constants, limits |
 | `src/errors.js` | `FedifoxError` + `describeError()` |

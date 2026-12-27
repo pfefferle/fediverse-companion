@@ -45,7 +45,7 @@ export function createActions ({ client, store, now = () => Date.now() }) {
     // be undone: servers match an Undo that embeds the Follow on its actor and
     // target. Like and Announce have no such fallback and need the id.
     const activity = record?.activityId || (type === 'Follow' ? { type: 'Follow', actor: account.actorId, object: targetId } : null)
-    if (!activity && !record) throw new FedifoxError(`Nothing to undo: fedifox has no ${type} of this on record`, { step: 'undo', detail: targetId })
+    if (!activity && !record) throw new FedifoxError(`Nothing to undo: Fediverse Companion has no ${type} of this on record`, { step: 'undo', detail: targetId })
     if (!activity) throw new FedifoxError(`Cannot undo: the server did not return an id for the ${type}`, { step: 'undo', detail: targetId })
     const result = await client.postActivity(account, build.undo(activity, addressing))
     await store.removeActionRecord(account.actorId, type, targetId)

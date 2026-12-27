@@ -31,11 +31,11 @@ Serve `docs/test-links.md` as a page with clickable links (GitHub removes the `h
 - [ ] Click a `web+like:` link for a post that is already liked → **Unlike** shows, all buttons show.
 - [ ] Click an `intent=create` link → compose box is open; Send creates the reply to the link's target.
 - [ ] Click the link inside an `<indie-action do="like" with="…">` (HTML in `docs/test-links.md`) → only **Like** is offered for the `with` target; inside `do="bookmark"` the link is followed as usual.
-- [ ] Click the button of the last `<indie-action>` there, whose own script cancels the click → the popup opens with **Follow**, and the button's text does not change. The same on a page with the follow button of the ActivityPub plugin: FediFox opens, the plugin's dialog does not.
+- [ ] Click the button of the last `<indie-action>` there, whose own script cancels the click → the popup opens with **Follow**, and the button's text does not change. The same on a page with the follow button of the ActivityPub plugin: Fediverse Companion opens, the plugin's dialog does not.
 - [ ] With an account whose session has expired (or whose server's proxy refuses), click a link to a public post → the card still shows, instead of "has no ActivityPub object at this address".
 - [ ] Click an `intent=block` link → the card opens, all buttons show.
 - [ ] Click an `acct:` and a `fedi://user@host/` link → popup with the actor card.
-- [ ] Logged out (reload the page first): click an `acct:` link → FediFox does not react; click a `web+…` link → Firefox opens the popup as a page with only the connect form; after connecting, the card shows.
+- [ ] Logged out (reload the page first): click an `acct:` link → Fediverse Companion does not react; click a `web+…` link → Firefox opens the popup as a page with only the connect form; after connecting, the card shows.
 - [ ] Log in while a page with links is open → the links are taken over without a reload.
 - [ ] Paste a `web+follow:…` link into the address bar → the popup opens as a page and asks "Follow …?", with only **Follow** and **Cancel**; Cancel goes back without following.
 - [ ] On a Firefox before 149: a clicked link opens the popup as a page instead of over the page.
@@ -67,11 +67,11 @@ Serve `docs/test-links.md` as a page with clickable links (GitHub removes the `h
 
 ## Chrome
 Build with `npm run build:chrome` and load `dist/chrome` unpacked in Chrome 157 or newer.
-- [ ] `chrome://extensions` shows no error for FediFox; the toolbar symbol is the grey PNG.
+- [ ] `chrome://extensions` shows no error for Fediverse Companion; the toolbar symbol is the grey PNG.
 - [ ] Open a Mastodon status page → the toolbar symbol turns coloured; the popup shows the card.
 - [ ] Log in → the authorization window opens and comes back to `https://<extension id>.chromiumapp.org/`.
 - [ ] Like, share, follow and reply from the popup.
-- [ ] Right click on a page with an object → the three FediFox items show; on a page without one they do not, also after switching tabs.
+- [ ] Right click on a page with an object → the three Fediverse Companion items show; on a page without one they do not, also after switching tabs.
 - [ ] "Copy fediverse link" in the context menu puts the object id on the clipboard.
 - [ ] Logged in: click a `web+follow:` link and the link inside an `<indie-action>` → the popup opens over the page.
 - [ ] Click a fediverse link to a page that only has `<link rel="alternate">` → the card shows (the offscreen document read the page).

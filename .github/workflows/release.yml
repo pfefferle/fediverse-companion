@@ -28,10 +28,11 @@ jobs:
           node -e "const fs = require('fs'); const m = JSON.parse(fs.readFileSync('manifest.json', 'utf8')); m.version = process.argv[1]; fs.writeFileSync('manifest.json', JSON.stringify(m, null, 2) + '\n')" "$version"
 
       - run: npm test
-      - run: npx web-ext lint --source-dir .
 
       - id: build
         run: npm run build
+
+      - run: npx web-ext lint --source-dir dist/firefox
 
       # Not published to the Chrome Web Store, only attached to the release.
       - name: Build for Chrome
@@ -39,8 +40,7 @@ jobs:
 
       - name: Sign and submit
         run: |
-          npx web-ext sign --source-dir . --artifacts-dir dist --channel listed \
-            --ignore-files docs node_modules test scripts dist .profile eslint.config.js package-lock.json amo-metadata.json \
+          npx web-ext sign --source-dir dist/firefox --artifacts-dir dist --channel listed \
             --amo-metadata amo-metadata.json \
             --api-key "${{ secrets.AMO_JWT_ISSUER }}" \
             --api-secret "${{ secrets.AMO_JWT_SECRET }}"

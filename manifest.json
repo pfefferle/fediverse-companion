@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "FediFox",
+  "name": "Fediverse Companion",
   "version": "1.0.0",
   "description": "Like, share, follow and reply to the ActivityPub object behind any web page from your own fediverse account.",
   "icons": {
@@ -20,39 +20,39 @@
     }
   },
   "action": {
-    "default_title": "FediFox",
+    "default_title": "Fediverse Companion",
     "default_icon": "icons/symbol.svg",
     "default_popup": "src/popup/popup.html"
   },
   "page_action": {
     "default_icon": "icons/symbol-color.svg",
-    "default_title": "FediFox \u2014 this page is on the fediverse",
+    "default_title": "Fediverse Companion \u2014 this page is on the fediverse",
     "default_popup": "src/popup/popup.html"
   },
   "protocol_handlers": [
     {
       "protocol": "web+ap",
-      "name": "FediFox",
+      "name": "Fediverse Companion",
       "uriTemplate": "/src/popup/popup.html?link=%s"
     },
     {
       "protocol": "web+activitypub",
-      "name": "FediFox",
+      "name": "Fediverse Companion",
       "uriTemplate": "/src/popup/popup.html?link=%s"
     },
     {
       "protocol": "web+follow",
-      "name": "FediFox",
+      "name": "Fediverse Companion",
       "uriTemplate": "/src/popup/popup.html?link=%s"
     },
     {
       "protocol": "web+like",
-      "name": "FediFox",
+      "name": "Fediverse Companion",
       "uriTemplate": "/src/popup/popup.html?link=%s"
     },
     {
       "protocol": "web+share",
-      "name": "FediFox",
+      "name": "Fediverse Companion",
       "uriTemplate": "/src/popup/popup.html?link=%s"
     }
   ],
